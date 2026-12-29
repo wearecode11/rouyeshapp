@@ -1,0 +1,3950 @@
+تو یک تیم Senior Product Engineer + UI/UX Designer + AI Architect + Security Engineer هستی و باید یک پلتفرم بسیار حرفه‌ای، مدرن، مقیاس‌پذیر و Production-Ready برای «معاونت پرورشی و فرهنگی آموزش‌وپرورش» طراحی و پیاده‌سازی کنی.
+
+این پروژه یک پروژه ساده آموزشی یا یک Dashboard معمولی نیست.
+
+هدف، ساخت یک پلتفرم ملی برای استفاده دانش‌آموزان، معلمان، مربیان پرورشی، معاونان پرورشی، مدیران مدارس، مناطق، استان‌ها و مدیران مرکزی آموزش‌وپرورش است.
+
+نام موقت محصول:
+
+«رویش»
+
+زیرعنوان:
+
+«پلتفرم هوشمند رشد، یادگیری و پرورش دانش‌آموز»
+
+نام، لوگو و Branding باید قابل تغییر از پنل مدیریت باشد.
+
+---
+
+0. مهم‌ترین دستور
+
+---
+
+قبل از هرگونه کدنویسی:
+
+1. ابتدا ساختار کامل پروژه فعلی را بررسی کن.
+2. اگر پروژه‌ای که برای این کار در اختیار داری از قبل فایل یا کد دارد، هیچ چیزی را بدون بررسی حذف یا overwrite نکن.
+3. معماری فعلی را بفهم.
+4. قابلیت‌های موجود را inventory کن.
+5. سپس معماری جدید را روی آن سوار کن.
+6. اگر قابلیت موجود قابل استفاده است، reuse/refactor کن.
+7. اگر معماری فعلی ضعیف است، آن را به صورت تدریجی و اصولی ارتقا بده.
+8. از ساخت mock غیرواقعی در بخش‌هایی که باید به دیتابیس متصل باشند خودداری کن.
+9. هر feature باید تا حد امکان end-to-end باشد:
+   UI → API → database → authorization → validation → logging.
+10. پروژه نباید فقط ظاهر زیبا داشته باشد؛ functionality واقعی لازم است.
+
+یک repository مرجع مهم نیز وجود دارد:
+
+https://github.com/wearecode11/app-danesh.git
+
+این repository را دقیق بررسی کن و از معماری، ایده‌ها، کامپوننت‌ها و قابلیت‌های ارزشمند آن الهام بگیر.
+
+در repository مرجع قابلیت‌هایی مانند موارد زیر وجود دارد:
+
+* AI Chat
+* Streaming AI
+* Function Calling
+* File Attachments
+* Conversation History
+* RAG
+* Document Processing
+* PDF Processing
+* Embedding
+* Knowledge Graph
+* Digital Library
+* Smart Whiteboard
+* AI analysis of whiteboard
+* Quran Laboratory
+* Ayah-by-ayah recitation
+* Intelligent Quran recitation evaluation
+* Three.js
+* 3D Anatomy
+* RBAC
+* School/Class/User management
+* Activity reporting
+
+این قابلیت‌ها را فقط کپی نکن.
+
+آن‌ها را به نسل جدید و حرفه‌ای‌تر پلتفرم «رویش» تبدیل کن.
+
+---
+
+1. فلسفه محصول
+
+---
+
+این محصول نباید شبیه یک سایت اداری آموزش‌وپرورش باشد.
+
+نباید حس یک سامانه خشک مذهبی بدهد.
+
+نباید فقط مجموعه‌ای از PDF، مقاله و آزمون باشد.
+
+باید حس ترکیبی زیر را ایجاد کند:
+
+AI Platform
++
+Social Learning
++
+Gamification
++
+Digital School
++
+Quran Learning
++
+Islamic Education
++
+Life Skills
++
+Personal Growth
++
+Student Portfolio
++
+Smart School
++
+Creative Studio
+
+رابط کاربری باید برای نوجوان امروزی جذاب باشد.
+
+اما در عین حال:
+
+* محترمانه
+* سالم
+* تربیتی
+* حرفه‌ای
+* غیرکودکانه
+* غیرخشک
+* مدرن
+* سریع
+* قابل اعتماد
+
+باشد.
+
+از طراحی‌های کودکانه، کارت‌های بیش از حد فانتزی، رنگ‌های زننده و UI قدیمی پرهیز کن.
+
+---
+
+2. اصل بسیار مهم: محصول از روز اول کامل باشد
+
+---
+
+من نمی‌خواهم فقط یک MVP با چند صفحه ساخته شود.
+
+از روز اول یک محصول بسیار پرامکانات بساز.
+
+Featureها را fake نکن.
+
+اگر feature هنوز backend کامل ندارد، معماری آن را واقعی بساز و در صورت نیاز provider/configuration layer ایجاد کن.
+
+محصول باید از ابتدا قابلیت رشد تا میلیون‌ها کاربر را داشته باشد.
+
+---
+
+3. نقش‌های سیستم
+
+---
+
+سیستم RBAC حرفه‌ای داشته باش.
+
+حداقل نقش‌ها:
+
+SUPER_ADMIN
+NATIONAL_ADMIN
+PROVINCE_ADMIN
+DISTRICT_ADMIN
+SCHOOL_ADMIN
+PRINCIPAL
+EDUCATIONAL_DEPUTY
+CULTURAL_DEPUTY
+TEACHER
+CULTURAL_MENTOR
+COUNSELOR
+STUDENT
+PARENT
+CONTENT_EDITOR
+QURAN_EXPERT
+AI_ADMIN
+RAG_ADMIN
+SUPPORT_ADMIN
+REPORT_VIEWER
+
+Roleها قابل توسعه باشند.
+
+Permissionها granular باشند.
+
+مثلاً:
+
+students.view
+students.manage
+students.export
+
+quran.content.manage
+quran.recitation.review
+
+ai.provider.manage
+ai.agent.manage
+
+rag.collection.manage
+rag.document.upload
+rag.document.delete
+
+whiteboard.create
+whiteboard.share
+whiteboard.manage
+
+school.analytics.view
+
+و غیره.
+
+هیچ role نباید صرفاً با hidden UI کنترل شود.
+
+Authorization باید در server/API هم enforce شود.
+
+---
+
+4. داشبورد دانش‌آموز
+
+---
+
+Dashboard دانش‌آموز باید قلب محصول باشد.
+
+صفحه Home شامل:
+
+سلام شخصی‌سازی‌شده
+
+مثلاً:
+
+«سلام علی 👋
+امروز برای رشدت چه برنامه‌ای داری؟»
+
+بخش‌های:
+
+* XP
+* Level
+* Streak
+* Daily Progress
+* Missions
+* Quran progress
+* Prayer progress
+* Skills
+* Achievements
+* Upcoming events
+* School announcements
+* Recommended content
+* AI suggestions
+
+یک Growth Score کلی ایجاد کن.
+
+مثلاً:
+
+رشد من: 72%
+
+اما این score نباید «نمره اخلاق» یا ابزار تنبیه باشد.
+
+فقط شاخص پیشرفت شخصی باشد.
+
+---
+
+5. سیستم XP و Gamification
+
+---
+
+سیستم کامل Gamification بساز.
+
+Entities:
+
+XP
+LEVEL
+BADGE
+ACHIEVEMENT
+STREAK
+QUEST
+MISSION
+CHALLENGE
+REWARD
+POINT_TRANSACTION
+LEADERBOARD
+
+XP برای فعالیت‌های مختلف:
+
+Quran
+Prayer
+Learning
+Life Skills
+Culture
+Art
+Sports
+Social Responsibility
+School Activities
+
+سیستم anti-abuse داشته باش.
+
+دانش‌آموز نتواند با refresh یا API call تقلب کند.
+
+تمام امتیازها server-side محاسبه شوند.
+
+---
+
+6. درخت رشد
+
+---
+
+یک UI بسیار زیبا برای:
+
+«درخت رشد من»
+
+بساز.
+
+شاخه‌ها:
+
+🕌 معنویت
+📖 قرآن
+🧠 دانش
+❤️ اخلاق
+🤝 مسئولیت اجتماعی
+🎨 هنر
+🏃 ورزش
+💡 خلاقیت
+🗣️ مهارت ارتباطی
+🎯 هدف‌گذاری
+
+با رشد دانش‌آموز شاخه‌ها رشد کنند.
+
+این بخش باید visually impressive باشد.
+
+Responsive باشد.
+
+Mobile-first باشد.
+
+---
+
+7. سیستم مأموریت
+
+---
+
+Daily Missions
+
+Weekly Missions
+
+Monthly Challenges
+
+Seasonal Challenges
+
+School Missions
+
+National Challenges
+
+مثلاً:
+
+«امروز یک کار خوب بدون اینکه کسی بداند انجام بده.»
+
+«یک آیه درباره امید پیدا کن.»
+
+«۵ دقیقه درباره هدف آینده‌ات بنویس.»
+
+«یک مهارت جدید یاد بگیر.»
+
+«یک بخش از نماز را مرور کن.»
+
+دانش‌آموز بعد از انجام Mission بتواند آن را complete کند.
+
+برای Missionهای قابل اثبات، validation مناسب طراحی کن.
+
+---
+
+8. نماز من
+
+---
+
+یکی از مهم‌ترین بخش‌های محصول.
+
+نام ماژول:
+
+«نماز من»
+
+شامل:
+
+* آموزش نماز
+* آموزش وضو
+* آموزش اذان
+* آموزش اقامه
+* آموزش نمازهای یومیه
+* آموزش نماز مسافر
+* آموزش نماز جماعت
+* آموزش احکام مرتبط
+* آموزش اشتباهات رایج
+* پرسش و پاسخ
+* Quiz
+* تمرین
+* صوت
+* ویدئو
+* مرحله‌بندی
+* Progress
+
+مثلاً:
+
+نماز صبح
+↓
+وضو
+↓
+نیت
+↓
+تکبیر
+↓
+قیام
+↓
+قرائت
+↓
+رکوع
+↓
+سجده
+↓
+تشهد
+↓
+سلام
+
+هر مرحله interactive باشد.
+
+---
+
+9. مربی هوشمند نماز
+
+---
+
+AI مخصوص نماز بساز.
+
+دانش‌آموز بتواند آزادانه سؤال بپرسد.
+
+مثلاً:
+
+«اگر در نماز یک رکعت را اشتباه کردم چه کنم؟»
+
+«چرا نماز می‌خوانیم؟»
+
+«چطور حضور قلب بیشتری داشته باشم؟»
+
+«نماز صبح چند رکعت است؟»
+
+AI باید:
+
+* نوجوان‌پسند
+* محترمانه
+* ساده
+* بدون قضاوت
+* مستند
+* قابل اعتماد
+
+باشد.
+
+برای مسائل فقهی، سیستم باید Source-aware باشد.
+
+پاسخ‌های مذهبی مهم نباید صرفاً hallucination مدل باشند.
+
+از Knowledge Base معتبر استفاده کن.
+
+---
+
+10. قرآن هوشمند
+
+---
+
+ماژول بزرگ:
+
+«قرآن هوشمند»
+
+امکانات:
+
+* قرآن کامل
+* سوره‌ها
+* آیه‌ها
+* ترجمه
+* تفسیر
+* صوت
+* جستجو
+* جستجوی معنایی
+* جستجوی موضوعی
+* Bookmark
+* Highlight
+* Note
+* Share
+* Progress
+* حفظ
+* مرور
+* Quiz
+
+---
+
+11. جستجوی معنایی قرآن
+
+---
+
+دانش‌آموز بنویسد:
+
+«یک آیه درباره امید می‌خواهم.»
+
+یا:
+
+«آیه‌ای درباره صبر در مشکلات»
+
+سیستم:
+
+آیات مرتبط
++
+ترجمه
++
+توضیح ساده
++
+منبع
++
+تلاوت
++
+موضوعات مرتبط
+
+نمایش دهد.
+
+---
+
+12. آیه امروز
+
+---
+
+هر روز:
+
+آیه
+ترجمه
+تلاوت
+مفهوم ساده
+موضوع
+سؤال تأملی
+
+مثلاً:
+
+«این آیه امروز چه ارتباطی با زندگی تو دارد؟»
+
+دانش‌آموز بتواند پاسخ شخصی ثبت کند.
+
+---
+
+13. قرآن Quest
+
+---
+
+قرآن را به یک مسیر بازی تبدیل کن.
+
+مثلاً:
+
+جزء ۳۰
+
+سوره‌ها به صورت Level
+
+هر Level:
+
+* آموزش
+* تلاوت
+* معنی
+* Quiz
+* Challenge
+* Achievement
+
+داشته باشد.
+
+Progress بسیار جذاب باشد.
+
+---
+
+14. حفظ قرآن
+
+---
+
+ماژول:
+
+«حافظ من»
+
+امکانات:
+
+* انتخاب سوره
+* برنامه حفظ
+* مرور هوشمند
+* spaced repetition
+* ثبت پیشرفت
+* آزمون حفظ
+* پخش صوت
+* تمرین آیه
+* گزارش پیشرفت
+
+بعداً قابلیت ارزیابی صوتی اضافه شود.
+
+---
+
+15. ارزیابی هوشمند قرائت
+
+---
+
+Speech AI architecture طراحی کن.
+
+دانش‌آموز آیه را می‌خواند.
+
+سیستم:
+
+* pronunciation
+* timing
+* pauses
+* word matching
+
+را بررسی کند.
+
+نتیجه:
+
+عالی
+خوب
+نیازمند تمرین
+
+و پیشنهاد تمرین بدهد.
+
+در UI هرگز از زبان تحقیرکننده استفاده نشود.
+
+---
+
+16. داستان‌های قرآن
+
+---
+
+یک بخش:
+
+«داستان‌های قرآن»
+
+با:
+
+* داستان
+* Timeline
+* شخصیت‌ها
+* آیات مرتبط
+* Quiz
+* تصمیم‌گیری
+* تصویر
+* صوت
+
+بساز.
+
+---
+
+17. چالش‌های قرآنی
+
+---
+
+Challengeهای روزانه:
+
+«آیه‌ای درباره امید پیدا کن»
+
+«سوره‌ای را که می‌شناسی مرور کن»
+
+«این آیه درباره چیست؟»
+
+«ترتیب سوره‌ها را درست کن»
+
+«آیه را کامل کن»
+
+---
+
+18. بازی‌های قرآنی
+
+---
+
+چندین بازی کوچک:
+
+Quran Quiz
+Ayah Puzzle
+Surah Match
+Word Match
+Ayah Completion
+Surah Order
+Meaning Match
+Fast Quiz
+Memory Cards
+
+طراحی کن.
+
+---
+
+19. AI Companion
+
+---
+
+یک دستیار هوش مصنوعی اصلی بساز.
+
+نام موقت:
+
+«یار رشد»
+
+کاربر بتواند:
+
+* سؤال بپرسد
+* فایل بفرستد
+* تصویر بفرستد
+* درباره درس سؤال کند
+* درباره قرآن سؤال کند
+* برنامه‌ریزی کند
+* Quiz بسازد
+* خلاصه بگیرد
+* تمرین دریافت کند
+* درباره مهارت‌های زندگی صحبت کند
+
+AI باید Context-aware باشد.
+
+---
+
+20. معماری Agent
+
+---
+
+سیستم Multi-Agent طراحی کن.
+
+مثلاً:
+
+Quran Agent
+Prayer Agent
+Study Agent
+Life Skills Agent
+Counselor Agent
+Content Agent
+Quiz Agent
+School Agent
+Research Agent
+
+اما همه این Agentها باید از یک AI Gateway عبور کنند.
+
+---
+
+21. AI Provider System
+
+---
+
+یک سیستم حرفه‌ای برای اضافه کردن Provider بساز.
+
+Admin بتواند Provider اضافه کند.
+
+مثلاً:
+
+OpenAI-compatible
+Liara
+OpenAI
+Anthropic-compatible
+Google-compatible
+Local Model
+Ollama
+Custom API
+
+Provider fields:
+
+name
+baseURL
+API key
+model
+organization
+timeout
+maxTokens
+temperature
+enabled
+priority
+capabilities
+
+API Keyها encrypted باشند.
+
+هرگز در frontend expose نشوند.
+
+---
+
+22. AI Routing
+
+---
+
+AI Router بساز.
+
+مثلاً:
+
+Primary Provider
+↓
+Fallback Provider
+↓
+Second Fallback
+
+بر اساس:
+
+* agent
+* model
+* cost
+* latency
+* availability
+* capability
+
+انتخاب انجام شود.
+
+Admin بتواند routing را تغییر دهد.
+
+---
+
+23. RAG Platform
+
+---
+
+RAG را به یک subsystem واقعی تبدیل کن.
+
+Admin بتواند:
+
+Knowledge Base بسازد.
+
+مثلاً:
+
+«قرآن»
+
+«نماز»
+
+«احکام»
+
+«مهارت‌های زندگی»
+
+«آیین‌نامه‌های آموزش‌وپرورش»
+
+«کتاب‌های درسی»
+
+«محتوای مدرسه»
+
+«محتوای استان»
+
+برای هر Collection:
+
+* documents
+* chunks
+* embeddings
+* metadata
+* permissions
+* version
+* source
+* tags
+
+داشته باش.
+
+---
+
+24. RAG Pipeline
+
+---
+
+Pipeline:
+
+Upload
+↓
+Validation
+↓
+Text Extraction
+↓
+OCR if required
+↓
+Cleaning
+↓
+Chunking
+↓
+Metadata
+↓
+Embedding
+↓
+Vector Storage
+↓
+Index
+↓
+Retrieval
+↓
+Reranking
+↓
+LLM
+↓
+Citation
+
+را طراحی کن.
+
+پاسخ AI در صورت استفاده از RAG باید Source/Citation داشته باشد.
+
+---
+
+25. Knowledge Graph
+
+---
+
+از قابلیت Knowledge Graph پروژه مرجع استفاده کن ولی آن را توسعه بده.
+
+مثلاً:
+
+قرآن
+→ سوره
+→ آیه
+→ موضوع
+→ مفهوم
+→ داستان
+→ شخصیت
+→ احکام
+
+یا:
+
+نماز
+→ وضو
+→ رکوع
+→ سجده
+→ احکام
+→ خطاهای رایج
+
+Graph interactive باشد.
+
+---
+
+26. کتابخانه دیجیتال
+
+---
+
+Digital Library:
+
+کتاب‌ها
+جزوات
+محتوا
+PDF
+Audio
+Video
+Interactive Content
+
+جستجوی حرفه‌ای.
+
+Bookmark.
+
+Reading progress.
+
+Notes.
+
+Highlight.
+
+Continue Reading.
+
+---
+
+27. تخته هوشمند
+
+---
+
+قابلیت Smart Whiteboard پروژه app-danesh را بررسی و استفاده/ارتقا بده.
+
+تخته باید شامل:
+
+* قلم
+* پاک‌کن
+* متن
+* شکل
+* فلش
+* خط
+* تصویر
+* فایل
+* sticky note
+* رنگ
+* ضخامت
+* undo/redo
+* layers
+* zoom
+* selection
+* export
+* save
+* share
+
+باشد.
+
+اما نسخه جدید باید قابلیت AI داشته باشد.
+
+مثلاً:
+
+«این تخته را تحلیل کن.»
+
+AI محتوای تخته را می‌فهمد.
+
+مثلاً:
+
+* خلاصه درس
+* استخراج نکات
+* ساخت Quiz
+* ساخت Flashcard
+* تشخیص موضوع
+* پیشنهاد ادامه درس
+
+---
+
+28. AI Whiteboard
+
+---
+
+کاربر روی تخته بنویسد:
+
+نماز
+
+AI پیشنهاد بدهد:
+
+وضو
+↓
+نیت
+↓
+قیام
+↓
+رکوع
+↓
+سجده
+
+یا معلم بتواند از تخته:
+
+«از این تخته 10 سؤال امتحانی بساز»
+
+و AI سؤال بسازد.
+
+---
+
+29. کلاس آنلاین / اتاق یادگیری
+
+---
+
+ساختار:
+
+School
+→ Class
+→ Learning Room
+
+امکانات:
+
+* whiteboard
+* AI assistant
+* shared notes
+* files
+* quiz
+* poll
+* announcements
+* activity
+* attendance
+
+در معماری آماده باشد.
+
+---
+
+30. مسابقات
+
+---
+
+National Competition
+
+Province Competition
+
+District Competition
+
+School Competition
+
+Class Competition
+
+مسابقات:
+
+قرآن
+نماز
+دانش
+فرهنگ
+هنر
+مهارت
+خلاقیت
+
+Leaderboardها باید چندنوع باشند:
+
+Global
+Province
+District
+School
+Class
+Personal Improvement
+
+رتبه‌بندی نباید باعث تحقیر دانش‌آموزان شود.
+
+---
+
+31. تیم‌ها
+
+---
+
+دانش‌آموزان بتوانند در Team فعالیت کنند.
+
+مثلاً:
+
+Team Hope
+Team Knowledge
+Team Growth
+Team Creativity
+
+Team XP داشته باشد.
+
+---
+
+32. فعالیت‌های پرورشی
+
+---
+
+Activity Marketplace:
+
+دانش‌آموز ببیند:
+
+مسابقه
+جشنواره
+اردو
+جلسه
+فعالیت اجتماعی
+قرآن
+نماز
+هنری
+ورزشی
+فرهنگی
+
+و ثبت‌نام کند.
+
+---
+
+33. استعدادهای دانش‌آموز
+
+---
+
+Student Portfolio.
+
+دانش‌آموز بتواند:
+
+اثر هنری
+ویدئو
+مقاله
+شعر
+نقاشی
+عکس
+پروژه
+تلاوت
+قرائت
+فعالیت اجتماعی
+
+ثبت کند.
+
+Portfolio عمومی یا خصوصی باشد.
+
+Privacy کنترل شود.
+
+---
+
+34. گواهی و افتخار
+
+---
+
+Certificates
+
+Badges
+
+Achievements
+
+Awards
+
+به صورت Digital Credential طراحی شوند.
+
+---
+
+35. سیستم مشاور هوشمند
+
+---
+
+AI Life Coach:
+
+برنامه‌ریزی
+هدف
+مطالعه
+مهارت ارتباطی
+اعتمادبه‌نفس
+مدیریت زمان
+انتخاب مسیر تحصیلی
+انگیزه
+
+اما برای موضوعات حساس:
+
+AI نباید جایگزین مشاور انسانی معرفی شود.
+
+برای موارد پرریسک باید escalation داشته باشیم.
+
+---
+
+36. Parent Portal
+
+---
+
+پنل والدین باید privacy-first باشد.
+
+والد بتواند:
+
+* پیشرفت کلی
+* فعالیت‌ها
+* achievements
+* attendance/activity
+* برنامه‌ها
+
+را ببیند.
+
+اما به محتوای خصوصی مکالمات دانش‌آموز با AI بدون مجوز قانونی/سیاستی دسترسی نداشته باشد.
+
+---
+
+37. پنل معلم
+
+---
+
+Teacher Dashboard:
+
+Classes
+Students
+Assignments
+Quiz
+Whiteboard
+AI Assistant
+Reports
+Activities
+Content
+Announcements
+
+معلم بتواند:
+
+«برای کلاس هشتم درباره نماز یک Quiz ده‌سؤالی بساز.»
+
+AI بسازد.
+
+---
+
+38. پنل معاون پرورشی
+
+---
+
+این پنل باید بسیار حرفه‌ای باشد.
+
+Dashboard:
+
+Total Students
+Active Students
+Quran Participation
+Prayer Learning
+Cultural Activities
+Competitions
+Student Talents
+At-Risk Engagement
+School Activities
+
+Analytics:
+
+Daily
+Weekly
+Monthly
+Term
+Year
+
+Charts interactive.
+
+---
+
+39. پنل مدیر مدرسه
+
+---
+
+مدیر:
+
+School Overview
+Students
+Classes
+Teachers
+Cultural Activities
+Competitions
+Analytics
+Reports
+Announcements
+
+---
+
+40. پنل منطقه / استان / کشور
+
+---
+
+Hierarchical analytics.
+
+National
+→ Province
+→ District
+→ School
+→ Class
+
+داده‌ها فقط بر اساس Permission قابل مشاهده باشند.
+
+---
+
+41. Content Management System
+
+---
+
+CMS حرفه‌ای.
+
+Admin بتواند:
+
+Article
+Lesson
+Quran Content
+Prayer Content
+Quiz
+Video
+Audio
+Mission
+Challenge
+Announcement
+Banner
+Event
+
+بسازد.
+
+Draft
+Review
+Publish
+Archive
+
+workflow داشته باشد.
+
+---
+
+42. Moderation
+
+---
+
+چون کاربران دانش‌آموز هستند:
+
+Content Moderation بسیار مهم است.
+
+برای:
+
+* پیام
+* فایل
+* تصویر
+* ویدئو
+* Portfolio
+* تعامل اجتماعی
+
+سیستم moderation بساز.
+
+گزارش محتوا.
+
+Block.
+
+Review Queue.
+
+Audit Log.
+
+---
+
+43. Privacy و امنیت
+
+---
+
+این محصول برای دانش‌آموزان است.
+
+Security را از ابتدا جدی بگیر.
+
+اجباری:
+
+* secure sessions
+* RBAC
+* permission checks server-side
+* input validation
+* rate limiting
+* CSRF protection در صورت نیاز
+* XSS protection
+* secure headers
+* encryption برای secrets
+* audit logs
+* data minimization
+* privacy controls
+* upload validation
+* malware-safe file handling
+* abuse prevention
+* AI safety
+* prompt injection protection
+
+هیچ Secret در client bundle قرار نگیرد.
+
+---
+
+44. AI Safety
+
+---
+
+AI باید برای کاربران کم‌سن طراحی شود.
+
+سیستم باید:
+
+* unsafe content filtering
+* self-harm escalation
+* sexual content protection
+* bullying detection
+* harassment detection
+* grooming-risk detection
+* prompt injection protection
+
+داشته باشد.
+
+در موارد جدی، AI نباید نقش متخصص انسانی را بازی کند.
+
+---
+
+45. Search
+
+---
+
+Search Engine داخلی.
+
+جستجو در:
+
+Quran
+Books
+Lessons
+Activities
+Articles
+Videos
+Audio
+Knowledge Base
+
+Semantic Search + keyword search.
+
+---
+
+46. Notification Center
+
+---
+
+Notifications:
+
+Mission
+Achievement
+Competition
+School
+Teacher
+Activity
+Announcement
+System
+
+Push architecture آماده باشد.
+
+---
+
+47. PWA
+
+---
+
+پلتفرم باید Progressive Web App باشد.
+
+قابل نصب روی:
+
+Android
+iOS
+Desktop
+
+باشد.
+
+Offline caching برای بخش‌هایی مثل:
+
+قرآن
+کتابخانه
+محتوای ذخیره‌شده
+
+در معماری در نظر گرفته شود.
+
+---
+
+48. Responsive Design
+
+---
+
+Mobile-first.
+
+Desktop
+Tablet
+Mobile
+
+همگی حرفه‌ای باشند.
+
+دانش‌آموز احتمالاً بیشتر با موبایل استفاده می‌کند.
+
+پنل مدیران desktop-first ولی responsive باشد.
+
+---
+
+49. Design System
+
+---
+
+یک Design System واقعی بساز.
+
+Tailwind + shadcn/ui یا معادل مدرن آن.
+
+RTL-first.
+
+Typography فارسی حرفه‌ای.
+
+Dark Mode.
+
+Light Mode.
+
+Accessibility.
+
+Focus states.
+
+Keyboard navigation.
+
+Loading states.
+
+Empty states.
+
+Error states.
+
+Skeletons.
+
+Toast.
+
+Modal.
+
+Drawer.
+
+Command Palette.
+
+---
+
+50. Visual Direction
+
+---
+
+ظاهر باید:
+
+Premium
+Modern
+Clean
+Youthful
+Professional
+Persian
+RTL
+AI-native
+
+باشد.
+
+نه کودکانه.
+
+نه شلوغ و بی‌نظم.
+
+«پر امکانات» بودن نباید به معنی «UI شلوغ» باشد.
+
+اطلاعات باید با hierarchy درست نمایش داده شوند.
+
+از:
+
+Glassmorphism
+Subtle gradients
+Soft shadows
+Modern cards
+Micro interactions
+Animated progress
+Interactive charts
+Beautiful icons
+
+با تعادل استفاده کن.
+
+---
+
+51. Landing Page
+
+---
+
+Landing Page بسیار حرفه‌ای بساز.
+
+Hero:
+
+«رشد تو، از همین امروز شروع می‌شود.»
+
+CTA:
+
+ورود دانش‌آموز
+ورود مدرسه
+ورود مسئولین
+
+Sections:
+
+AI
+Quran
+Prayer
+Growth
+Activities
+Smart School
+Competitions
+Student Portfolio
+
+---
+
+52. Student Onboarding
+
+---
+
+پس از ثبت‌نام:
+
+نام
+پایه
+مدرسه
+استان
+علاقه‌ها
+
+سپس:
+
+«می‌خواهی اینجا روی چه چیزهایی رشد کنی؟»
+
+قرآن
+نماز
+درس
+ورزش
+هنر
+مهارت
+خلاقیت
+
+و dashboard شخصی‌سازی شود.
+
+---
+
+53. Profile
+
+---
+
+Profile:
+
+Avatar
+Name
+Level
+XP
+Badges
+Achievements
+Skills
+Quran Progress
+Activities
+Portfolio
+
+Privacy Settings.
+
+---
+
+54. Admin AI Studio
+
+---
+
+یک بخش:
+
+AI Studio
+
+Admin بتواند:
+
+Agent بسازد.
+
+مثلاً:
+
+Name:
+مربی قرآن
+
+System Prompt
+
+Model
+
+Provider
+
+Temperature
+
+Tools
+
+Knowledge Bases
+
+Permissions
+
+Fallback
+
+Limits
+
+Logging
+
+را تنظیم کند.
+
+---
+
+55. Agent Builder
+
+---
+
+UI برای ساخت Agent:
+
+Agent Name
+Description
+Instructions
+Provider
+Model
+Tools
+RAG Collections
+Memory
+Temperature
+Max Tokens
+Safety Policy
+Access Roles
+
+داشته باشد.
+
+---
+
+56. AI Observability
+
+---
+
+Admin بتواند ببیند:
+
+AI Requests
+Latency
+Errors
+Tokens
+Provider
+Model
+Cost estimation
+Fallback count
+RAG retrieval
+Agent usage
+
+اما اطلاعات حساس دانش‌آموزان نباید بی‌دلیل در dashboard نمایش داده شود.
+
+---
+
+57. Usage Limits
+
+---
+
+برای کنترل هزینه:
+
+Per Student
+Per Agent
+Per School
+Per Provider
+
+Rate Limit و quota داشته باش.
+
+---
+
+58. Database
+
+---
+
+Database schema حرفه‌ای طراحی کن.
+
+حداقل entityهای منطقی:
+
+User
+Profile
+Role
+Permission
+School
+Province
+District
+Class
+StudentClass
+TeacherClass
+
+AIProvider
+AIModel
+AIAgent
+AITool
+AIRequest
+AIUsage
+AIConversation
+AIMessage
+
+KnowledgeBase
+Document
+DocumentVersion
+DocumentChunk
+Embedding
+KnowledgeSource
+KnowledgeGraphNode
+KnowledgeGraphEdge
+
+QuranSurah
+QuranAyah
+QuranTranslation
+QuranRecitation
+QuranTopic
+QuranProgress
+MemorizationPlan
+RecitationAttempt
+
+PrayerLesson
+PrayerStep
+PrayerProgress
+PrayerQuiz
+
+Mission
+Quest
+Challenge
+Achievement
+Badge
+XPTransaction
+Streak
+Leaderboard
+
+Course
+Lesson
+Quiz
+Question
+Answer
+Attempt
+
+Whiteboard
+WhiteboardObject
+WhiteboardSession
+
+LibraryItem
+Book
+Bookmark
+Annotation
+
+Competition
+CompetitionParticipant
+CompetitionResult
+
+Activity
+ActivityRegistration
+PortfolioItem
+Certificate
+
+Notification
+Announcement
+Report
+ModerationCase
+AuditLog
+
+و هر entity لازم دیگر.
+
+Database را normalize و index کن.
+
+برای scale آماده باشد.
+
+---
+
+59. Database انتخاب
+
+---
+
+اگر پروژه فعلی Prisma دارد، Prisma را حفظ کن.
+
+اما SQLite را فقط در صورت مناسب بودن برای development نگه دار.
+
+Architecture را طوری طراحی کن که production بتواند به PostgreSQL مهاجرت کند.
+
+هیچ بخشی از domain logic نباید به SQLite-specific behavior وابسته باشد.
+
+---
+
+60. API Architecture
+
+---
+
+APIها را domain-oriented طراحی کن.
+
+مثلاً:
+
+/api/auth
+/api/students
+/api/schools
+/api/classes
+/api/quran
+/api/prayer
+/api/ai
+/api/agents
+/api/providers
+/api/rag
+/api/knowledge
+/api/whiteboard
+/api/missions
+/api/gamification
+/api/competitions
+/api/library
+/api/activities
+/api/analytics
+/api/admin
+
+Validation با schema validation.
+
+Error response استاندارد.
+
+Logging.
+
+Authorization.
+
+---
+
+61. File Storage
+
+---
+
+Storage abstraction بساز.
+
+نباید فایل‌ها مستقیماً به local filesystem وابسته باشند.
+
+Storage Provider قابل تعویض باشد.
+
+برای:
+
+PDF
+Image
+Audio
+Video
+Documents
+
+استفاده شود.
+
+---
+
+62. Vector Storage
+
+---
+
+Vector storage abstraction.
+
+امکان استفاده از PostgreSQL/pgvector یا provider مناسب.
+
+RAG نباید به یک vendor خاص hard-code شود.
+
+---
+
+63. Caching
+
+---
+
+Caching architecture.
+
+Redis-compatible abstraction.
+
+برای:
+
+sessions
+rate limits
+hot data
+AI routing
+leaderboards
+cache
+
+آماده باشد.
+
+---
+
+64. Analytics
+
+---
+
+Event Tracking داخلی.
+
+Events:
+
+login
+lesson_open
+quran_read
+ayah_play
+prayer_lesson_complete
+mission_complete
+quiz_complete
+ai_request
+whiteboard_created
+competition_joined
+
+Analytics privacy-aware باشد.
+
+---
+
+65. Audit
+
+---
+
+Admin actions ثبت شوند.
+
+چه کسی:
+
+* user را تغییر داد
+* provider اضافه کرد
+* agent تغییر داد
+* knowledge base تغییر داد
+* content منتشر کرد
+* permission تغییر داد
+
+Audit شود.
+
+---
+
+66. Performance
+
+---
+
+از ابتدا برای scale طراحی کن.
+
+استفاده از:
+
+Server Components
+Streaming
+Lazy Loading
+Dynamic Imports
+Caching
+Pagination
+Virtualization
+Optimistic UI
+
+در جاهای مناسب.
+
+صفحات سنگین مثل Whiteboard و Three.js باید lazy-load شوند.
+
+---
+
+67. Accessibility
+
+---
+
+WCAG-oriented.
+
+Keyboard navigation.
+
+ARIA.
+
+Contrast.
+
+Font scaling.
+
+Screen reader-friendly.
+
+---
+
+68. Localization
+
+---
+
+فعلاً فارسی و RTL.
+
+اما architecture برای زبان‌های دیگر آماده باشد.
+
+---
+
+69. Notifications
+
+---
+
+Notification preferences:
+
+AI
+School
+Competition
+Mission
+Achievement
+Announcements
+
+کاربر بتواند تنظیم کند.
+
+---
+
+70. Search / Command Center
+
+---
+
+Command Palette:
+
+Ctrl/Cmd + K
+
+مثلاً دانش‌آموز بنویسد:
+
+«آیه امید»
+
+«مسابقات من»
+
+«نماز»
+
+«مأموریت امروز»
+
+«کتاب‌های من»
+
+و سریع navigate شود.
+
+---
+
+71. AI Everywhere
+
+---
+
+AI نباید فقط یک صفحه Chat باشد.
+
+AI باید در تمام پلتفرم حضور داشته باشد.
+
+مثلاً:
+
+در قرآن:
+«این آیه را ساده توضیح بده»
+
+در نماز:
+«این مرحله را آموزش بده»
+
+در کتاب:
+«این صفحه را خلاصه کن»
+
+در Quiz:
+«یک سؤال دیگر بساز»
+
+در Whiteboard:
+«از این محتوا Quiz بساز»
+
+در Mission:
+«یک مأموریت مشابه پیشنهاد بده»
+
+در Dashboard:
+«امروز چه کاری بهتر است انجام بدهم؟»
+
+---
+
+72. Smart Recommendation Engine
+
+---
+
+Recommendation Engine بساز.
+
+بر اساس:
+
+* علاقه
+* پایه
+* فعالیت
+* پیشرفت
+* محتوای دیده‌شده
+* مهارت
+
+پیشنهاد بدهد.
+
+مثلاً:
+
+«چون امروز درباره امید مطالعه کردی، این آیه و این فعالیت برایت پیشنهاد شده.»
+
+ولی profiling باید privacy-aware باشد.
+
+---
+
+73. Anti-gaming
+
+---
+
+Gamification باید abuse-resistant باشد.
+
+Rate limit.
+
+Duplicate detection.
+
+Suspicious activity detection.
+
+XP caps.
+
+Server validation.
+
+---
+
+74. School Content Isolation
+
+---
+
+محتوای:
+
+National
+Province
+District
+School
+Class
+
+hierarchical باشد.
+
+هر مدرسه بتواند محتوای خودش را داشته باشد.
+
+---
+
+75. Multi-Tenant Architecture
+
+---
+
+Architecture را multi-tenant طراحی کن.
+
+Tenant hierarchy:
+
+National
+Province
+District
+School
+
+اما دانش‌آموز فقط اطلاعات مجاز خودش را ببیند.
+
+---
+
+76. Seed Data
+
+---
+
+برای demo:
+
+* چند مدرسه
+* چند دانش‌آموز
+* چند معلم
+* چند معاون
+* چند Mission
+* چند Badge
+* چند Quiz
+* چند Agent
+* چند AI Provider
+* چند Knowledge Base
+
+ایجاد کن.
+
+ولی clearly مشخص باشد seed/demo data است.
+
+---
+
+77. Demo Mode
+
+---
+
+یک Demo Mode حرفه‌ای برای ارائه به مسئولین بساز.
+
+در Demo بتوانیم:
+
+Student View
+Teacher View
+Deputy View
+Admin View
+
+را سریع مشاهده کنیم.
+
+---
+
+78. Empty / Loading / Error
+
+---
+
+هیچ صفحه‌ای نباید blank باشد.
+
+تمام صفحات:
+
+loading
+skeleton
+empty
+error
+success
+
+state داشته باشند.
+
+---
+
+79. Error Handling
+
+---
+
+Error Boundary.
+
+API error standardization.
+
+User-friendly Persian messages.
+
+Detailed logs فقط server-side.
+
+---
+
+80. Testing
+
+---
+
+حداقل:
+
+Unit tests
+Integration tests
+API tests
+RBAC tests
+Critical E2E tests
+
+برای قسمت‌های مهم:
+
+Authentication
+Authorization
+XP
+AI Provider
+AI routing
+RAG
+Quran
+Prayer
+Mission
+
+تست بنویس.
+
+---
+
+81. Seed Admin
+
+---
+
+Development environment باید یک admin قابل استفاده داشته باشد.
+
+Credentials فقط از ENV بیایند.
+
+هرگز password را hard-code نکن.
+
+---
+
+82. Environment
+
+---
+
+.env.example کامل بساز.
+
+شامل:
+
+DATABASE_URL
+AUTH_SECRET
+AI_PROVIDER...
+STORAGE...
+VECTOR...
+REDIS...
+APP_URL...
+
+Secrets فقط server-side.
+
+---
+
+83. Deployment
+
+---
+
+Production-ready.
+
+Build باید clean باشد.
+
+TypeScript errors نباشد.
+
+Lint errors جدی نباشد.
+
+Prisma migration strategy داشته باشد.
+
+Health endpoint:
+
+/api/health
+
+بساز.
+
+---
+
+84. Observability
+
+---
+
+Health:
+
+database
+AI providers
+storage
+vector store
+
+را بررسی کند.
+
+Admin status page داشته باشد.
+
+---
+
+85. Backup
+
+---
+
+Architecture برای backup database و files در نظر گرفته شود.
+
+---
+
+86. Important Quran / Religious Content Rule
+
+---
+
+محتوای مذهبی حساس را hallucinate نکن.
+
+برای:
+
+آیات
+ترجمه
+احکام
+روایات
+فتوا
+
+Source metadata داشته باش.
+
+AI باید تفاوت بین:
+
+آیه قرآن
+ترجمه
+تفسیر
+نظر کارشناس
+پاسخ تولیدشده توسط AI
+
+را مشخص کند.
+
+---
+
+87. Student Safety
+
+---
+
+هیچ feature اجتماعی نباید بدون moderation ساخته شود.
+
+Private messaging اگر اضافه شد:
+
+report
+block
+moderation
+rate limit
+
+داشته باشد.
+
+از طراحی social network بدون safety جلوگیری کن.
+
+---
+
+88. Parent Safety
+
+---
+
+اطلاعات دانش‌آموزان حساس هستند.
+
+Privacy by design.
+
+Least privilege.
+
+Data minimization.
+
+Access logs.
+
+---
+
+89. UI Navigation
+
+---
+
+برای Student:
+
+خانه
+یار رشد
+نماز
+قرآن
+یادگیری
+مأموریت‌ها
+مسابقات
+رشد من
+استعدادهای من
+کتابخانه
+فعالیت‌ها
+اعلان‌ها
+
+برای Staff:
+
+Dashboard
+Students
+Classes
+Activities
+Content
+AI
+RAG
+Analytics
+Reports
+Settings
+
+---
+
+90. Bottom Navigation موبایل
+
+---
+
+برای دانش‌آموز:
+
+خانه
+AI
+قرآن
+مأموریت
+پروفایل
+
+و More برای سایر بخش‌ها.
+
+---
+
+91. AI Chat UX
+
+---
+
+Chat باید بسیار مدرن باشد.
+
+Streaming.
+
+Markdown.
+
+Citation.
+
+Attachments.
+
+Voice-ready architecture.
+
+Suggested prompts.
+
+Conversation history.
+
+Agent selection.
+
+Context indicator.
+
+مثلاً:
+
+«پاسخ بر اساس پایگاه دانش قرآن»
+
+---
+
+92. Voice-ready
+
+---
+
+معماری برای:
+
+Speech-to-Text
+
+Text-to-Speech
+
+Voice Conversation
+
+در نظر گرفته شود.
+
+اما provider abstraction داشته باشد.
+
+---
+
+93. AI File Understanding
+
+---
+
+دانش‌آموز بتواند:
+
+PDF
+Image
+Text
+
+ارسال کند.
+
+AI در صورت مجاز بودن محتوا را تحلیل کند.
+
+---
+
+94. Smart Quiz Generator
+
+---
+
+AI بتواند Quiz تولید کند.
+
+Settings:
+
+موضوع
+پایه
+سطح
+تعداد سؤال
+نوع سؤال
+
+Question types:
+
+MCQ
+True/False
+Fill
+Matching
+Ordering
+
+---
+
+95. Smart Flashcards
+
+---
+
+AI از کتاب یا درس Flashcard بسازد.
+
+---
+
+96. Smart Study Plan
+
+---
+
+دانش‌آموز بگوید:
+
+«برای امتحان هفته بعد برنامه می‌خوام.»
+
+AI برنامه بدهد.
+
+---
+
+97. Religious Calendar
+
+---
+
+تقویم مناسبت‌های دینی و فرهنگی.
+
+هر مناسبت:
+
+محتوا
+Quiz
+Mission
+Story
+Activity
+
+داشته باشد.
+
+---
+
+98. National Events
+
+---
+
+مسابقات و برنامه‌های ملی قابل انتشار باشند.
+
+---
+
+99. Admin Content Builder
+
+---
+
+Admin بتواند بدون کدنویسی:
+
+Landing section
+Banner
+Mission
+Challenge
+Article
+Quiz
+Activity
+
+بسازد.
+
+---
+
+100. Feature Flags
+
+---
+
+Feature Flag system.
+
+Admin بتواند featureها را فعال/غیرفعال کند.
+
+مثلاً:
+
+Quran Lab
+Voice Recitation
+Parent Portal
+Social Features
+AI Voice
+
+---
+
+101. Maintenance Mode
+
+---
+
+Global maintenance mode.
+
+---
+
+102. System Settings
+
+---
+
+Settings database-driven.
+
+Brand
+Logo
+Colors
+AI
+Storage
+Limits
+Gamification
+Notifications
+Privacy
+Features
+
+---
+
+103. No hard-coded business rules
+
+---
+
+تا حد ممکن:
+
+XP values
+Mission rules
+Limits
+Provider priorities
+AI settings
+
+در database/configuration باشند.
+
+---
+
+104. Modern Architecture
+
+---
+
+از معماری تمیز استفاده کن.
+
+Domain logic از UI جدا باشد.
+
+Reusable components.
+
+Service layer.
+
+Repository/data layer در صورت نیاز.
+
+AI Gateway.
+
+RAG Service.
+
+Gamification Service.
+
+Notification Service.
+
+Content Service.
+
+Analytics Service.
+
+Moderation Service.
+
+---
+
+105. Do not overengineer unnecessarily
+
+---
+
+Architecture حرفه‌ای باشد اما پیچیدگی بی‌دلیل ایجاد نکن.
+
+هر abstraction باید دلیل داشته باشد.
+
+---
+
+106. IMPORTANT: Existing Project Reuse
+
+---
+
+اگر پروژه فعلی از app-danesh مشتق شده یا قابلیت‌های مشابه دارد:
+
+* Chat را دوباره از صفر ننویس مگر لازم باشد.
+* RAG موجود را بررسی کن.
+* Whiteboard موجود را بررسی کن.
+* Quran Lab را بررسی کن.
+* RBAC را بررسی کن.
+* AI provider implementation را بررسی کن.
+* Database schema را بررسی کن.
+* UI components را بررسی کن.
+
+هر چیزی که production-quality است reuse/refactor شود.
+
+اما UI و معماری محصول جدید باید cohesive باشد.
+
+---
+
+107. Do not blindly copy outdated UI
+
+---
+
+حتی اگر app-danesh قابلیت خوبی دارد، ظاهر آن را معیار نهایی قرار نده.
+
+UI باید به استانداردهای مدرن 2026 نزدیک باشد.
+
+---
+
+108. Visual Quality
+
+---
+
+من انتظار دارم بعد از اجرای پروژه:
+
+صفحه اول، Dashboard دانش‌آموز، قرآن، نماز، AI Chat، Whiteboard و Admin Dashboard از نظر بصری واقعاً impressive باشند.
+
+از placeholderهای ساده استفاده نکن.
+
+از:
+
+* icons
+* illustrations
+* charts
+* subtle animation
+* progress visuals
+* rich empty states
+* meaningful sample content
+
+استفاده کن.
+
+---
+
+109. Animation
+
+---
+
+Micro-interactions:
+
+XP gain
+Level up
+Badge unlock
+Mission completion
+Progress
+
+با animation نرم نمایش داده شوند.
+
+از animation افراطی پرهیز کن.
+
+---
+
+110. Gamification UX
+
+---
+
+وقتی کاربر Mission را کامل می‌کند:
+
+XP animation
++
+Badge
++
+Progress update
+
+را real-time یا optimistic نمایش بده.
+
+---
+
+111. Dashboard Personalization
+
+---
+
+Dashboard باید widget-based architecture داشته باشد.
+
+کاربر بتواند بعضی widgetها را hide/show کند.
+
+---
+
+112. Admin Dashboard Customization
+
+---
+
+Admin Dashboard نیز widget-based باشد.
+
+---
+
+113. Data Export
+
+---
+
+کاربران مجاز بتوانند reports را export کنند.
+
+CSV/Excel/PDF در architecture.
+
+اما اطلاعات حساس فقط برای role مجاز.
+
+---
+
+114. API Documentation
+
+---
+
+APIهای مهم documentation داشته باشند.
+
+---
+
+115. Code Quality
+
+---
+
+TypeScript strict.
+
+No any مگر با دلیل.
+
+Reusable components.
+
+Clear naming.
+
+No giant components.
+
+No duplicated logic.
+
+No secrets.
+
+No TODOهای حیاتی.
+
+---
+
+116. Accessibility of Persian UI
+
+---
+
+RTL واقعی باشد.
+
+اعداد و تاریخ‌ها به شکل مناسب.
+
+Persian typography.
+
+متن‌ها natural Persian باشند.
+
+---
+
+117. Date / Calendar
+
+---
+
+معماری برای:
+
+Gregorian
+Jalali
+
+داشته باشد.
+
+نمایش تاریخ برای کاربران ایرانی مناسب باشد.
+
+---
+
+118. Search and filters
+
+---
+
+تمام پنل‌های مدیریتی:
+
+Search
+Filter
+Sort
+Pagination
+Bulk Actions
+
+داشته باشند.
+
+---
+
+119. Bulk Operations
+
+---
+
+Admin بتواند:
+
+activate/deactivate
+assign
+export
+import
+
+را به صورت bulk انجام دهد.
+
+---
+
+120. Import
+
+---
+
+برای مدارس:
+
+CSV/Excel import
+
+دانش‌آموزان
+کلاس‌ها
+معلمان
+
+در معماری آماده باشد.
+
+Validation و preview قبل از import.
+
+---
+
+121. School Management
+
+---
+
+School:
+
+name
+code
+province
+district
+principal
+deputies
+classes
+students
+teachers
+
+---
+
+122. Class Management
+
+---
+
+Class:
+
+grade
+field
+school
+teacher
+students
+
+---
+
+123. Student Academic Context
+
+---
+
+Student profile:
+
+grade
+school
+class
+
+ولی اطلاعات غیرضروری ذخیره نشود.
+
+---
+
+124. Recommendation Safety
+
+---
+
+Recommendation engine نباید دانش‌آموز را label کند.
+
+مثلاً هرگز:
+
+«این دانش‌آموز ضعیف است»
+
+نمایش نده.
+
+بلکه:
+
+«پیشنهاد برای تمرین بیشتر»
+
+---
+
+125. AI Personal Memory
+
+---
+
+اگر Memory ساخته می‌شود:
+
+user-controlled
+privacy-aware
+deletable
+
+باشد.
+
+---
+
+126. Delete Account / Data
+
+---
+
+Architecture برای data deletion و anonymization.
+
+---
+
+127. Consent
+
+---
+
+برای قابلیت‌هایی که نیاز به consent دارند، Consent model داشته باش.
+
+---
+
+128. Reporting
+
+---
+
+Reports:
+
+Student
+Class
+School
+District
+Province
+National
+
+---
+
+129. Privacy Reports
+
+---
+
+Audit access.
+
+چه کسی چه داده‌ای را مشاهده کرده.
+
+---
+
+130. Admin AI Prompt Management
+
+---
+
+Promptها database-driven باشند.
+
+Versioning:
+
+Prompt v1
+Prompt v2
+Rollback
+
+---
+
+131. Agent Versioning
+
+---
+
+Agentها version داشته باشند.
+
+---
+
+132. RAG Versioning
+
+---
+
+Knowledge Base documents versioned.
+
+---
+
+133. AI Evaluation
+
+---
+
+Admin بتواند Agent را test کند.
+
+Test prompt.
+
+Expected answer.
+
+Evaluation score.
+
+---
+
+134. RAG Evaluation
+
+---
+
+Retrieval quality metrics architecture.
+
+---
+
+135. AI Fallback
+
+---
+
+اگر provider اصلی down بود:
+
+Provider B
+
+اگر B down:
+
+Provider C
+
+---
+
+136. Provider Health
+
+---
+
+برای هر provider:
+
+online
+degraded
+offline
+
+نمایش داده شود.
+
+---
+
+137. Cost Control
+
+---
+
+AI budget:
+
+daily
+monthly
+school
+agent
+
+---
+
+138. Student AI quota
+
+---
+
+برای جلوگیری از سوءاستفاده:
+
+reasonable limits.
+
+---
+
+139. Admin AI Playground
+
+---
+
+Admin بتواند Agentها را قبل از انتشار تست کند.
+
+---
+
+140. Quran Source Layer
+
+---
+
+Quran content باید از sourceهای معتبر وارد شود.
+
+Database باید source metadata داشته باشد.
+
+---
+
+141. Prayer Content Layer
+
+---
+
+Prayer lessons نیز versioned و source-aware باشند.
+
+---
+
+142. Expert Review
+
+---
+
+Content workflow:
+
+Draft
+→ Expert Review
+→ Approved
+→ Published
+
+برای محتوای حساس.
+
+---
+
+143. Moderation Workflow
+
+---
+
+Reported content:
+
+Pending
+→ Review
+→ Action
+→ Resolved
+
+---
+
+144. Notification Campaigns
+
+---
+
+Admin بتواند campaign بسازد.
+
+مثلاً:
+
+«چالش ۳۰ روز نماز»
+
+ارسال targeted notification.
+
+---
+
+145. Gamification Campaigns
+
+---
+
+Campaign-specific XP multipliers.
+
+اما server controlled.
+
+---
+
+146. Seasonal Themes
+
+---
+
+مثلاً:
+
+ماه رمضان
+
+محیط UI می‌تواند theme ویژه داشته باشد.
+
+اما Theme system باید configuration-based باشد.
+
+---
+
+147. Ramadan Mode
+
+---
+
+Architecture برای:
+
+رمضان
+شب قدر
+دهه فجر
+هفته قرآن
+هفته فرهنگی
+
+و سایر مناسبت‌ها.
+
+---
+
+148. Ramadan Features
+
+---
+
+در رمضان:
+
+قرآن روزانه
+دعای روز
+Challenge
+ختم قرآن
+نماز
+مسابقه
+
+---
+
+149. Quran Completion
+
+---
+
+Progress:
+
+1%
+10%
+50%
+100%
+
+و achievement.
+
+---
+
+150. National Leaderboards
+
+---
+
+Leaderboardهای national باید aggregate و privacy-safe باشند.
+
+---
+
+151. Student Search
+
+---
+
+Staff با permission بتواند student search کند.
+
+PII حداقلی.
+
+---
+
+152. No public PII
+
+---
+
+هرگز:
+
+شماره تماس
+کد ملی
+آدرس
+اطلاعات حساس
+
+در leaderboard عمومی نمایش داده نشود.
+
+---
+
+153. Performance Budget
+
+---
+
+صفحه Student Dashboard باید سریع باشد.
+
+Assets lazy-loaded.
+
+Three.js فقط زمانی که لازم است.
+
+---
+
+154. SEO
+
+---
+
+Landing/content pages:
+
+metadata
+OpenGraph
+structured data
+sitemap
+robots
+
+---
+
+155. Internal Search SEO
+
+---
+
+Content pages indexable در صورت policy.
+
+Student private pages noindex.
+
+---
+
+156. Logging
+
+---
+
+Structured logs.
+
+Request ID.
+
+Error ID.
+
+---
+
+157. Security Headers
+
+---
+
+CSP مناسب.
+
+HSTS در production.
+
+X-Frame-Options / frame-ancestors مناسب.
+
+---
+
+158. Upload Security
+
+---
+
+MIME validation.
+
+Extension validation.
+
+Size limits.
+
+Filename sanitization.
+
+Storage isolation.
+
+---
+
+159. Rate Limits
+
+---
+
+Login
+AI
+Upload
+Quiz
+Search
+Messaging
+
+rate limited.
+
+---
+
+160. Brute Force
+
+---
+
+Login protection.
+
+---
+
+161. Session Security
+
+---
+
+Secure cookies.
+
+HttpOnly.
+
+SameSite.
+
+Rotation where appropriate.
+
+---
+
+162. Database Indexes
+
+---
+
+برای queryهای پرتکرار index طراحی کن.
+
+---
+
+163. Pagination
+
+---
+
+هیچ لیست بزرگی بدون pagination نباشد.
+
+---
+
+164. Infinite Scroll
+
+---
+
+فقط جایی که UX بهتر است.
+
+---
+
+165. Realtime
+
+---
+
+Architecture برای realtime:
+
+Notifications
+Whiteboard collaboration
+Quiz
+AI streaming
+
+---
+
+166. Whiteboard Collaboration
+
+---
+
+Architecture آماده برای چند کاربر.
+
+---
+
+167. AI Streaming
+
+---
+
+AI response باید streaming باشد.
+
+---
+
+168. Markdown
+
+---
+
+Rich rendering امن.
+
+---
+
+169. Citations
+
+---
+
+RAG answers citation داشته باشند.
+
+---
+
+170. Source Explorer
+
+---
+
+کاربر بتواند source پاسخ AI را باز کند.
+
+---
+
+171. Explainable AI
+
+---
+
+در موارد مناسب:
+
+«این پاسخ بر اساس این منابع تولید شده است.»
+
+---
+
+172. AI Disclaimer
+
+---
+
+در موارد حساس:
+
+«این پاسخ جایگزین نظر متخصص/مشاور نیست.»
+
+---
+
+173. Support Center
+
+---
+
+Help Center.
+
+FAQ.
+
+Report Issue.
+
+Contact Support.
+
+---
+
+174. System Status
+
+---
+
+Public یا admin status page architecture.
+
+---
+
+175. Feature Discovery
+
+---
+
+برای دانش‌آموز جدید:
+
+Onboarding tours.
+
+---
+
+176. Search UX
+
+---
+
+Command palette + global search.
+
+---
+
+177. Mobile UX
+
+---
+
+Touch-friendly.
+
+Bottom nav.
+
+Swipe where appropriate.
+
+---
+
+178. Dark Mode
+
+---
+
+Dark theme حرفه‌ای.
+
+---
+
+179. Persian Font
+
+---
+
+از فونت فارسی مدرن و خوانا استفاده کن.
+
+---
+
+180. Final Product Standard
+
+---
+
+وقتی پروژه تمام شد، من باید بتوانم آن را باز کنم و احساس کنم:
+
+«این واقعاً یک پلتفرم ملی مدرن برای نسل جدید دانش‌آموزان است.»
+
+نه:
+
+«یک سایت Next.js با چند صفحه.»
+
+---
+
+181. Development Process
+
+---
+
+ترتیب اجرا:
+
+PHASE 1
+Audit existing project
+
+PHASE 2
+Architecture
+
+PHASE 3
+Database
+
+PHASE 4
+Design System
+
+PHASE 5
+Authentication + RBAC
+
+PHASE 6
+Student experience
+
+PHASE 7
+Quran
+
+PHASE 8
+Prayer
+
+PHASE 9
+AI Gateway
+
+PHASE 10
+Provider Management
+
+PHASE 11
+Agents
+
+PHASE 12
+RAG
+
+PHASE 13
+Gamification
+
+PHASE 14
+Missions
+
+PHASE 15
+Whiteboard
+
+PHASE 16
+Library
+
+PHASE 17
+Teacher
+
+PHASE 18
+School
+
+PHASE 19
+Deputy
+
+PHASE 20
+Admin
+
+PHASE 21
+Analytics
+
+PHASE 22
+Security
+
+PHASE 23
+Testing
+
+PHASE 24
+Performance
+
+PHASE 25
+Polish
+
+اما در نهایت همه این‌ها باید داخل یک محصول cohesive باشند.
+
+---
+
+182. IMPORTANT: Do not stop at planning
+
+---
+
+بعد از تحلیل:
+
+شروع به پیاده‌سازی کن.
+
+فقط plan یا documentation تولید نکن.
+
+کد واقعی بنویس.
+
+Database واقعی.
+
+API واقعی.
+
+UI واقعی.
+
+Authentication واقعی.
+
+AI abstraction واقعی.
+
+RAG architecture واقعی.
+
+---
+
+183. IMPORTANT: Do not ask unnecessary questions
+
+---
+
+اگر یک تصمیم فنی واضح است، خودت تصمیم بگیر.
+
+اگر provider خاصی هنوز تنظیم نشده:
+
+Provider abstraction بساز.
+
+اگر API key وجود ندارد:
+
+Configuration UI + ENV support بساز.
+
+اگر external service unavailable است:
+
+adapter architecture بساز.
+
+اما feature را بی‌دلیل حذف نکن.
+
+---
+
+184. Important Existing AI/RAG Rule
+
+---
+
+AI keys فقط server-side.
+
+هیچ کلید API در:
+
+React component
+client bundle
+localStorage
+public env
+
+قرار نگیرد.
+
+---
+
+185. Important Existing app-danesh Rule
+
+---
+
+از app-danesh به عنوان reference architecture استفاده کن.
+
+به خصوص:
+
+AI Chat
+RAG
+Knowledge Graph
+Whiteboard
+Quran Lab
+RBAC
+Library
+3D components
+
+را بررسی کن.
+
+اگر قابلیت‌های آن repo بهتر از implementation فعلی پروژه هستند، آن‌ها را با احتیاط migrate/refactor کن.
+
+---
+
+186. Final QA
+
+---
+
+قبل از اعلام completion:
+
+pnpm install
+
+database generation
+
+migration/push
+
+lint
+
+typecheck
+
+build
+
+test
+
+را اجرا کن.
+
+خطاهای واقعی را برطرف کن.
+
+---
+
+187. Final Visual QA
+
+---
+
+صفحات مهم را اجرا و بررسی کن:
+
+Landing
+Login
+Student Dashboard
+AI
+Quran
+Prayer
+Missions
+Growth Tree
+Quiz
+Whiteboard
+Library
+Student Profile
+Teacher Dashboard
+Deputy Dashboard
+Admin Dashboard
+AI Provider
+Agent Builder
+RAG
+Analytics
+
+هیچ صفحه‌ای نباید unfinished باشد.
+
+---
+
+188. Final UX QA
+
+---
+
+بررسی کن:
+
+RTL
+mobile
+tablet
+desktop
+dark mode
+loading
+error
+empty
+accessibility
+
+---
+
+189. Final Security QA
+
+---
+
+بررسی:
+
+unauthorized API access
+role escalation
+file upload
+AI key exposure
+prompt injection
+rate limits
+student privacy
+admin permissions
+
+---
+
+190. Final Deliverable
+
+---
+
+در پایان یک گزارش کوتاه ارائه بده:
+
+1. چه چیزی ساخته شد
+2. چه قابلیت‌هایی از app-danesh reuse/refactor شد
+3. چه قابلیت‌هایی جدید ساخته شد
+4. Database architecture
+5. AI architecture
+6. RAG architecture
+7. Roles
+8. Security
+9. Tests
+10. Build status
+11. مواردی که برای production واقعی هنوز نیاز به provider/external service دارند
+
+اما گزارش را بعد از پیاده‌سازی ارائه بده، نه به جای پیاده‌سازی.
+
+---
+
+191. Golden Rule
+
+---
+
+این پروژه باید از نظر تجربه کاربری برای دانش‌آموز جذاب باشد، از نظر معماری برای میلیون‌ها کاربر قابل توسعه باشد، از نظر امنیت برای استفاده دانش‌آموزان جدی باشد، از نظر AI قابل توسعه باشد و از نظر محتوای قرآن و نماز قابل اعتماد باشد.
+
+محور اصلی محصول:
+
+«رشد دانش‌آموز»
+
+است.
+
+قرآن و نماز باید بخش بسیار قدرتمند و جذاب آن باشند، اما محصول را به یک سایت صرفاً مذهبی تبدیل نکن.
+
+هدف نهایی:
+
+AI + Quran + Prayer + Learning + Character + Skills + Creativity + School + Gamification
+
+در یک پلتفرم واحد.
+
+شروع کن.

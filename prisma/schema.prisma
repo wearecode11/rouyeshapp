@@ -1,0 +1,804 @@
+// Rouyesh (رویش) — National platform for student growth
+// Prisma schema (SQLite for dev, designed to be portable to PostgreSQL for prod)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────
+// RBAC: Roles, Permissions, Users
+// ─────────────────────────────────────────────────────────────
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  phone         String?
+  nationalId    String?
+  passwordHash  String?
+  role          Role     @default(STUDENT)
+  avatarUrl     String?
+  isActive      Boolean  @default(true)
+  isSeed        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // academic context
+  schoolId      String?
+  school        School?  @relation("UserSchool", fields: [schoolId], references: [id])
+  classId       String?
+  class         Class?   @relation("UserClass", fields: [classId], references: [id])
+  grade         Int?
+  field         String?
+
+  // profile
+  bio           String?
+  interests     String   @default("[]") // JSON array
+  onboardedAt    DateTime?
+
+  // gamification
+  xp            Int      @default(0)
+  level         Int      @default(1)
+  streak        Int      @default(0)
+  lastStreakDay String?
+  growthScore   Int      @default(0) // 0-100 personal growth index
+
+  // relations
+  xpTransactions    XPTransaction[]
+  userMissions      UserMission[]
+  userBadges        UserBadge[]
+  aiConversations   AIConversation[]
+  whiteboards       Whiteboard[]
+  portfolioItems    PortfolioItem[]
+  notifications     Notification[]
+  activityRegistrations ActivityRegistration[]
+  quranProgress     QuranProgress[]
+  prayerProgress    PrayerProgress[]
+  quizAttempts      QuizAttempt[]
+  recitationAttempts RecitationAttempt[]
+  bookmarks         Bookmark[]
+  auditLogs         AuditLog[]
+  teachingClasses   Class[]   @relation("ClassTeacher")
+
+  @@index([role])
+  @@index([schoolId])
+  @@index([classId])
+}
+
+enum Role {
+  SUPER_ADMIN
+  NATIONAL_ADMIN
+  PROVINCE_ADMIN
+  DISTRICT_ADMIN
+  SCHOOL_ADMIN
+  PRINCIPAL
+  EDUCATIONAL_DEPUTY
+  CULTURAL_DEPUTY
+  TEACHER
+  CULTURAL_MENTOR
+  COUNSELOR
+  STUDENT
+  PARENT
+  CONTENT_EDITOR
+  QURAN_EXPERT
+  AI_ADMIN
+  RAG_ADMIN
+  SUPPORT_ADMIN
+  REPORT_VIEWER
+}
+
+// ─────────────────────────────────────────────────────────────
+// Geography & School
+// ─────────────────────────────────────────────────────────────
+
+model Province {
+  id      String   @id @default(cuid())
+  name    String   @unique
+  code    String   @unique
+  districts District[]
+  schools School[]
+  createdAt DateTime @default(now())
+}
+
+model District {
+  id        String   @id @default(cuid())
+  name      String
+  code      String   @unique
+  provinceId String
+  province  Province @relation(fields: [provinceId], references: [id])
+  schools   School[]
+  createdAt DateTime @default(now())
+}
+
+model School {
+  id          String   @id @default(cuid())
+  name        String
+  code        String   @unique
+  type        String   @default("PUBLIC") // PUBLIC, PRIVATE, SPECIAL
+  provinceId  String?
+  districtId  String?
+  province    Province? @relation(fields: [provinceId], references: [id])
+  district    District? @relation(fields: [districtId], references: [id])
+  principalName String?
+  address     String?
+  phone       String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  users       User[]   @relation("UserSchool")
+  classes     Class[]
+  activities  Activity[]
+  announcements Announcement[]
+}
+
+model Class {
+  id        String   @id @default(cuid())
+  name      String   // e.g. "هشتم الف"
+  grade     Int      // 1-12
+  field     String?  // رشته
+  schoolId  String
+  school    School   @relation(fields: [schoolId], references: [id])
+  teacherId String?
+  teacher   User?    @relation("ClassTeacher", fields: [teacherId], references: [id])
+  users     User[]   @relation("UserClass")
+  createdAt DateTime @default(now())
+}
+
+// ─────────────────────────────────────────────────────────────
+// Gamification
+// ─────────────────────────────────────────────────────────────
+
+model Mission {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    MissionCategory
+  difficulty  String   @default("EASY") // EASY, MEDIUM, HARD
+  xpReward    Int      @default(10)
+  type        String   @default("DAILY") // DAILY, WEEKLY, MONTHLY, SEASONAL, SCHOOL, NATIONAL
+  proofRequired Boolean @default(false)
+  proofHint   String?
+  metadata    String   @default("{}") // JSON
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  userMissions UserMission[]
+}
+
+enum MissionCategory {
+  QURAN
+  PRAYER
+  LEARNING
+  LIFE_SKILLS
+  CULTURE
+  ART
+  SPORTS
+  SOCIAL
+  CREATIVITY
+  GOAL
+}
+
+model UserMission {
+  id          String   @id @default(cuid())
+  userId      String
+  missionId   String
+  status      String   @default("PENDING") // PENDING, COMPLETED, EXPIRED
+  proofNote   String?
+  startedAt   DateTime @default(now())
+  completedAt DateTime?
+  xpAwarded   Int      @default(0)
+  user        User     @relation(fields: [userId], references: [id])
+  mission     Mission  @relation(fields: [missionId], references: [id])
+
+  @@unique([userId, missionId, startedAt])
+  @@index([userId, status])
+}
+
+model Badge {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  icon        String   // lucide icon name or emoji
+  color       String   @default("primary")
+  category    String   @default("GENERAL")
+  requirement String   // description of how to earn
+  createdAt   DateTime @default(now())
+  userBadges  UserBadge[]
+}
+
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  badgeId   String
+  awardedAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  badge     Badge    @relation(fields: [badgeId], references: [id])
+
+  @@unique([userId, badgeId])
+}
+
+model XPTransaction {
+  id        String   @id @default(cuid())
+  userId    String
+  amount    Int
+  reason    String
+  category  String   @default("LEARNING")
+  refType   String?  // e.g. "mission", "quran", "prayer"
+  refId     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+model Achievement {
+  id          String   @id @default(cuid())
+  userId      String
+  type        String   // e.g. "quran_completion", "streak_30", "first_prayer"
+  title       String
+  value       String?
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Quran
+// ─────────────────────────────────────────────────────────────
+
+model QuranSurah {
+  id           Int      @id // surah number 1-114
+  name         String   // Arabic name
+  nameFa       String   // Persian name
+  englishName  String
+  revelationType String // MECCAN, MEDINAN
+  ayahCount    Int
+  order        Int      // revelation order
+  createdAt    DateTime @default(now())
+  ayahs        QuranAyah[]
+  progress     QuranProgress[]
+}
+
+model QuranAyah {
+  id           String   @id @default(cuid())
+  surahId      Int
+  number       Int      // ayah number within surah
+  text         String   // Arabic text
+  translationFa String
+  tafsirFa     String?
+  juz          Int
+  page         Int
+  surah        QuranSurah @relation(fields: [surahId], references: [id])
+  bookmarks    Bookmark[]
+  words        QuranWord[]
+  ayahConcepts QuranAyahConcept[]
+  ayahTopics   QuranAyahTopic[]
+
+  @@unique([surahId, number])
+  @@index([surahId])
+}
+
+model QuranProgress {
+  id           String   @id @default(cuid())
+  userId       String
+  surahId      Int
+  lastAyah     Int      @default(0)
+  memorized    Int      @default(0)
+  readCount    Int      @default(0)
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id])
+  surah        QuranSurah @relation(fields: [surahId], references: [id])
+
+  @@unique([userId, surahId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Quran Knowledge Platform — Words, Roots, Concepts, Topics, Relations
+// ─────────────────────────────────────────────────────────────
+
+model QuranWord {
+  id             String   @id @default(cuid())
+  ayahId         String
+  position       Int      // word position in ayah (0-based)
+  text           String   // original Arabic word (with diacritics)
+  normalizedText String   // normalized (no diacritics, unified letters)
+  lemma          String?  // dictionary form
+  root           String?  // 3-letter root, e.g. "رحم"
+  stem           String?  // stem form
+  morphForm      String?  // morphological pattern
+  createdAt      DateTime @default(now())
+  ayah           QuranAyah @relation(fields: [ayahId], references: [id], onDelete: Cascade)
+
+  @@index([normalizedText])
+  @@index([root])
+  @@index([lemma])
+  @@index([ayahId])
+}
+
+model QuranRoot {
+  id            String   @id @default(cuid())
+  root          String   @unique // e.g. "رحم" (3 letters)
+  arabicLabel   String   // human-readable, e.g. "ر ح م"
+  persianMeaning String?  // brief Persian meaning
+  englishMeaning String?
+  occurrenceCount Int    @default(0)
+  createdAt     DateTime @default(now())
+  rootConcepts  QuranRootConcept[]
+}
+
+model QuranConcept {
+  id            String   @id @default(cuid())
+  arabicLabel   String   @unique
+  persianLabel  String
+  englishLabel  String?
+  description   String?
+  color         String?  // optional UI color hint
+  createdAt     DateTime @default(now())
+  ayahConcepts  QuranAyahConcept[]
+  rootConcepts  QuranRootConcept[]
+}
+
+model QuranTopic {
+  id            String   @id @default(cuid())
+  arabicLabel   String   @unique
+  persianLabel  String
+  englishLabel  String?
+  description   String?
+  createdAt     DateTime @default(now())
+  ayahTopics    QuranAyahTopic[]
+}
+
+// Junction tables for many-to-many relations
+model QuranAyahConcept {
+  ayahId     String
+  conceptId  String
+  confidence Float    @default(1.0) // 0..1
+  provenance String   @default("explicit") // explicit, inferred, semantic, thematic
+  createdAt  DateTime @default(now())
+  ayah       QuranAyah   @relation(fields: [ayahId], references: [id], onDelete: Cascade)
+  concept    QuranConcept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@unique([ayahId, conceptId])
+  @@index([conceptId])
+}
+
+model QuranAyahTopic {
+  ayahId     String
+  topicId    String
+  confidence Float    @default(1.0)
+  provenance String   @default("explicit")
+  createdAt  DateTime @default(now())
+  ayah       QuranAyah  @relation(fields: [ayahId], references: [id], onDelete: Cascade)
+  topic      QuranTopic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@unique([ayahId, topicId])
+  @@index([topicId])
+}
+
+model QuranRootConcept {
+  rootId     String
+  conceptId  String
+  confidence Float    @default(0.8)
+  provenance String   @default("inferred")
+  createdAt  DateTime @default(now())
+  root       QuranRoot   @relation(fields: [rootId], references: [id], onDelete: Cascade)
+  concept    QuranConcept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@unique([rootId, conceptId])
+}
+
+model RecitationAttempt {
+  id        String   @id @default(cuid())
+  userId    String
+  surahId   Int
+  ayahFrom  Int
+  ayahTo    Int
+  audioUrl  String?
+  rating    String   @default("GOOD") // EXCELLENT, GOOD, NEEDS_PRACTICE
+  feedback  String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Prayer
+// ─────────────────────────────────────────────────────────────
+
+model PrayerLesson {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  category    String   @default("DAILY") // DAILY, FRIDAY, TRAVEL, FUNERAL, EID
+  prayerName  String?  // FAJR, DHUHR, ASR, MAGHRIB, ISA, WUDU, ADHAN, GENERAL
+  rakatCount  Int?     // number of rakats
+  timeOfDay   String?  // description of prayer time
+  order       Int      @default(0)
+  iconName    String?
+  imageUrl    String?
+  steps        PrayerStep[]
+  progress    PrayerProgress[]
+  createdAt    DateTime @default(now())
+}
+
+model PrayerStep {
+  id          String   @id @default(cuid())
+  lessonId    String
+  order       Int
+  title       String
+  description String
+  arabicText  String?
+  translit    String?
+  translation String?
+  audioUrl    String?
+  tip         String?
+  lesson      PrayerLesson @relation(fields: [lessonId], references: [id])
+}
+
+model PrayerProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  lessonId  String
+  completedSteps String @default("[]") // JSON array of step indices
+  completed Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+  lesson    PrayerLesson @relation(fields: [lessonId], references: [id])
+
+  @@unique([userId, lessonId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// AI: Conversations, Providers, Agents, RAG
+// ─────────────────────────────────────────────────────────────
+
+model AIProvider {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  kind        String   @default("OPENAI_COMPATIBLE") // OPENAI_COMPATIBLE, ANTHROPIC, GOOGLE, OLLAMA, CUSTOM
+  baseURL     String
+  apiKeyEnc   String?  // encrypted-at-rest in real prod
+  model       String
+  isActive    Boolean  @default(true)
+  priority    Int      @default(10)
+  capabilities String  @default("[]") // JSON: ["chat","vision","embeddings"]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  agents      AIAgent[]
+  requests    AIRequest[]
+}
+
+model AIAgent {
+  id           String   @id @default(cuid())
+  name         String   @unique
+  slug         String   @unique
+  description  String?
+  systemPrompt String
+  providerId   String?
+  provider     AIProvider? @relation(fields: [providerId], references: [id])
+  model        String?
+  temperature  Float    @default(0.6)
+  maxTokens    Int      @default(2048)
+  tools        String   @default("[]") // JSON array
+  ragCollections String @default("[]") // JSON: KB ids
+  accessRoles  String   @default("[]") // JSON: roles that can use this agent
+  safetyPolicy String?
+  version      Int      @default(1)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  conversations AIConversation[]
+  requests     AIRequest[]
+}
+
+model AIConversation {
+  id        String   @id @default(cuid())
+  userId    String
+  agentId   String?
+  agent     AIAgent? @relation(fields: [agentId], references: [id])
+  title     String   @default("گفت‌وگوی جدید")
+  context   String?  // e.g. "quran:ayah:2:255"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+  messages  AIMessage[]
+}
+
+model AIMessage {
+  id             String   @id @default(cuid())
+  conversationId String
+  role           String   // user, assistant, system
+  content        String
+  attachments    String   @default("[]") // JSON
+  citations      String   @default("[]") // JSON
+  tokensIn       Int      @default(0)
+  tokensOut      Int      @default(0)
+  createdAt      DateTime @default(now())
+  conversation   AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+model AIRequest {
+  id        String   @id @default(cuid())
+  userId    String?
+  agentId   String?
+  providerId String?
+  agent     AIAgent? @relation(fields: [agentId], references: [id])
+  provider  AIProvider? @relation(fields: [providerId], references: [id])
+  prompt    String   // truncated
+  status    String   @default("OK") // OK, ERROR, TIMEOUT, FALLBACK
+  latencyMs Int?
+  tokensIn  Int      @default(0)
+  tokensOut Int      @default(0)
+  costEstimate Float?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([agentId])
+}
+
+// RAG
+model KnowledgeBase {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  scope       String   @default("NATIONAL") // NATIONAL, PROVINCE, DISTRICT, SCHOOL, CLASS
+  scopeRefId  String?
+  createdAt   DateTime @default(now())
+  documents   Document[]
+}
+
+model Document {
+  id          String   @id @default(cuid())
+  kbId        String
+  title       String
+  sourceType  String   @default("TEXT") // TEXT, PDF, URL, UPLOAD
+  sourceUrl   String?
+  mimeType    String?
+  sizeBytes   Int?
+  content     String   // extracted text
+  chunks      DocumentChunk[]
+  status      String   @default("INDEXED") // PENDING, EXTRACTED, INDEXED, FAILED
+  version     Int      @default(1)
+  createdAt   DateTime @default(now())
+  kb          KnowledgeBase @relation(fields: [kbId], references: [id], onDelete: Cascade)
+}
+
+model DocumentChunk {
+  id        String   @id @default(cuid())
+  documentId String
+  content   String
+  embedding String?  // JSON-serialized vector (placeholder for vector store)
+  metadata  String   @default("{}")
+  order     Int
+  document  Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Whiteboard
+// ─────────────────────────────────────────────────────────────
+
+model Whiteboard {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String   @default("تخته بدون عنوان")
+  data      String   @default("{}") // serialized canvas JSON
+  thumbnail String?
+  isShared  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, updatedAt])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Library
+// ─────────────────────────────────────────────────────────────
+
+model LibraryItem {
+  id          String   @id @default(cuid())
+  title       String
+  author      String?
+  type        String   @default("BOOK") // BOOK, ARTICLE, AUDIO, VIDEO, PDF
+  category    String   @default("GENERAL")
+  description String?
+  coverUrl    String?
+  fileUrl     String?
+  content     String?  // for inline articles
+  pages       Int?
+  tags        String   @default("[]")
+  scope       String   @default("NATIONAL")
+  scopeRefId  String?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  bookmarks   Bookmark[]
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  itemType  String   // LIBRARY, QURAN
+  itemId    String
+  ayahId    String?  @unique
+  metadata  String   @default("{}")
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  ayah      QuranAyah? @relation(fields: [ayahId], references: [id])
+  libraryItem LibraryItem? @relation(fields: [itemId], references: [id])
+
+  @@index([userId, itemType])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Quiz & Activities & Portfolio
+// ─────────────────────────────────────────────────────────────
+
+model Quiz {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  category    String
+  questionCount Int
+  difficulty  String   @default("MEDIUM")
+  createdBy    String?
+  questions    String   @default("[]") // JSON array
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  attempts    QuizAttempt[]
+}
+
+model QuizAttempt {
+  id        String   @id @default(cuid())
+  userId    String
+  quizId    String
+  answers   String   @default("[]") // JSON
+  score     Int      @default(0)
+  total     Int      @default(0)
+  passed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  quiz      Quiz     @relation(fields: [quizId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+model Activity {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    String   // COMPETITION, FESTIVAL, TRIP, MEETING, SOCIAL, QURAN, PRAYER, ART, SPORTS, CULTURE
+  startDate   DateTime
+  endDate     DateTime?
+  location    String?
+  schoolId    String?
+  school      School?  @relation(fields: [schoolId], references: [id])
+  scope       String   @default("SCHOOL") // CLASS, SCHOOL, DISTRICT, PROVINCE, NATIONAL
+  xpReward    Int      @default(20)
+  capacity    Int?
+  imageUrl    String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  registrations ActivityRegistration[]
+}
+
+model ActivityRegistration {
+  id        String   @id @default(cuid())
+  userId    String
+  activityId String
+  status    String   @default("REGISTERED")
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  activity  Activity @relation(fields: [activityId], references: [id])
+
+  @@unique([userId, activityId])
+}
+
+model PortfolioItem {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // ART, VIDEO, ESSAY, POEM, PAINTING, PHOTO, PROJECT, RECITATION, SOCIAL
+  title     String
+  description String?
+  fileUrl   String?
+  imageUrl  String?
+  content   String?
+  isPublic  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Notifications, Announcements, Audit
+// ─────────────────────────────────────────────────────────────
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   @default("SYSTEM") // MISSION, ACHIEVEMENT, COMPETITION, SCHOOL, ANNOUNCEMENT, AI
+  title     String
+  body      String
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, isRead])
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  audience  String   @default("ALL") // ALL, STUDENT, TEACHER, ADMIN
+  schoolId  String?
+  school    School?  @relation(fields: [schoolId], references: [id])
+  scope     String   @default("NATIONAL")
+  publishedAt DateTime @default(now())
+  createdAt DateTime @default(now())
+  isActive  Boolean  @default(true)
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id])
+  action    String
+  target    String?
+  metadata  String   @default("{}")
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// System Settings & Feature Flags
+// ─────────────────────────────────────────────────────────────
+
+model SystemSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  category  String   @default("GENERAL") // BRAND, AI, GAMIFICATION, PRIVACY, FEATURES, THEME
+  updatedAt DateTime @updatedAt
+}
+
+model FeatureFlag {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  label     String
+  description String?
+  enabled   Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+}
+
+// ─────────────────────────────────────────────────────────────
+// Agent Memory (long-term, permission-scoped)
+// ─────────────────────────────────────────────────────────────
+
+model AgentMemory {
+  id        String   @id @default(cuid())
+  userId    String
+  kind      String   // PREFERENCE | GOAL | WEAKNESS | NOTE | SUMMARY
+  key       String
+  value     String
+  source    String   @default("USER") // USER | AGENT | SYSTEM
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, kind, key])
+  @@index([userId])
+}
